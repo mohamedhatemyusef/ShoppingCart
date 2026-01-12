@@ -1,0 +1,74 @@
+﻿@model ShoppingCart.DataAccess.ViewModels.CartVM
+
+<div class="container mt-5">
+    <h2 class="text-primary fw-bold mb-4">📦 Order Summary</h2>
+
+    <div class="row">
+        <!-- Left side: Order Details -->
+        <div class="col-md-7">
+            <div class="table-responsive shadow-sm rounded">
+                <table class="table align-middle table-hover">
+                    <thead class="table-light">
+                        <tr>
+                            <th>Product</th>
+                            <th>Price</th>
+                            <th>Quantity</th>
+                            <th>Total</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var item in Model.ListOfCart)
+                        {
+                            <tr>
+                                <td class="d-flex align-items-center">
+                                    <img src="@item.Product.ImageUrl"
+                                         alt="@item.Product.Name"
+                                         class="img-thumbnail me-2"
+                                         style="width:60px; height:60px; object-fit:cover;" />
+                                    <span>@item.Product.Name</span>
+                                </td>
+                                <td class="fw-bold text-primary">EGP @item.Product.Price</td>
+                                <td>@item.Count</td>
+                                <td class="fw-bold text-success">EGP @(item.Product.Price * item.Count)</td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Right side: Shipping Info -->
+        <div class="col-md-5">
+            <div class="card shadow-sm border-0">
+                <div class="card-header bg-primary text-white fw-bold">
+                    Shipping Details
+                </div>
+                <div class="card-body">
+                    <p><strong>Name:</strong> @Model.OrderHeader.Name</p>
+                    <p><strong>Phone:</strong> @Model.OrderHeader.Phone</p>
+                    <p>
+                        <strong>Address:</strong> @Model.OrderHeader.Address,
+                        @Model.OrderHeader.City,
+                        @Model.OrderHeader.State -
+                        @Model.OrderHeader.PostalCode
+                    </p>
+                </div>
+            </div>
+
+            <!-- Order Total -->
+            <div class="card shadow-sm border-0 mt-3">
+                <div class="card-body text-end">
+                    <h4 class="fw-bold">
+                        Total:
+                        <span class="text-primary">EGP @Model.OrderHeader.OrderTotal</span>
+                    </h4>
+                    <form asp-controller="Cart" asp-action="Summary" method="post">
+                        <button type="submit" class="btn btn-lg btn-success shadow">
+                            <i class="bi bi-check-circle"></i> Confirm Order
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

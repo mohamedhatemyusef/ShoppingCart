@@ -1,0 +1,102 @@
+﻿@model ShoppingCart.DataAccess.ViewModels.CartVM
+
+<div class="container mt-4">
+    <h2 class="mb-4 text-primary fw-bold">🛒 Your Shopping Cart</h2>
+
+    @if (Model.ListOfCart != null && Model.ListOfCart.Any())
+    {
+        <div class="table-responsive shadow-sm rounded">
+            <table class="table align-middle table-hover">
+                <thead class="table-light">
+                    <tr>
+                        <th>Product</th>
+                        <th>Price</th>
+                        <th>Quantity</th>
+                        <th>Total</th>
+                        <th></th>
+                        <th>Actions</th> 
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var item in Model.ListOfCart)
+                    {
+                        <tr>
+                            <td class="d-flex align-items-center">
+                                <img src="@item.Product.ImageUrl" alt="@item.Product.Name"
+                                     class="img-thumbnail me-3"
+                                     style="width:70px; height:70px; object-fit:cover;" />
+                                <div>
+                                    <h6 class="mb-1">@item.Product.Name</h6>
+                                    <small class="text-muted">@item.Product.Category?.Name</small>
+                                </div>
+                            </td>
+                            <td class="fw-bold text-primary">
+                                EGP @item.Product.Price
+                            </td>
+                            <td>
+                                <span class="badge bg-secondary fs-6">@item.Count</span>
+                            </td>
+                            <td class="fw-bold text-success">
+                                EGP @(item.Product.Price * item.Count)
+                            </td> 
+                            <td>
+                                <div class="d-flex gap-2">
+                                    <form asp-action="Decrement" method="post" class="d-inline">
+                                        <input type="hidden" name="cartId" value="@item.Id" />
+                                        <button type="submit" class="btn btn-sm btn-outline-secondary">
+                                            <i class="bi bi-dash"></i>
+                                        </button>
+                                    </form>
+
+                                    <span class="badge bg-secondary fs-6">@item.Count</span>
+
+                                    <form asp-action="Increment" method="post" class="d-inline">
+                                        <input type="hidden" name="cartId" value="@item.Id" />
+                                        <button type="submit" class="btn btn-sm btn-outline-secondary">
+                                            <i class="bi bi-plus"></i>
+                                        </button>
+                                    </form>
+                                </div>
+                            </td>
+                            <td>
+                                <form asp-action="Remove" method="post" class="d-inline">
+                                    <input type="hidden" name="cartId" value="@item.Id" />
+                                    <button type="submit" class="btn btn-sm btn-danger shadow">
+                                        <i class="bi bi-trash"></i> Remove
+                                    </button>
+                                </form>
+                            </td>
+
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+
+        <!-- Order Summary -->
+        <div class="row mt-4">
+            <div class="col-md-6"></div>
+            <div class="col-md-6">
+                <div class="card shadow-sm border-0">
+                    <div class="card-body text-end">
+                        <h4 class="fw-bold">Order Total: 
+                            <span class="text-primary">$@Model.OrderHeader.OrderTotal</span>
+                        </h4>
+                        <a asp-action="Summary" class="btn btn-lg btn-success mt-3 shadow">
+                            <i class="bi bi-credit-card"></i> Proceed to Checkout
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    }
+    else
+    {
+        <div class="alert alert-info mt-4 text-center">
+            <h5>Your cart is empty.</h5>
+            <a asp-action="Index" asp-controller="Home" class="btn btn-outline-primary mt-3">
+                <i class="bi bi-arrow-left"></i> Continue Shopping
+            </a>
+        </div>
+    }
+</div>

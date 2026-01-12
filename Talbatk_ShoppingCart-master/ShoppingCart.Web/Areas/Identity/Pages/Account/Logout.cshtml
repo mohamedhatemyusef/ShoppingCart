@@ -1,0 +1,72 @@
+﻿@* @page
+@model LogoutModel
+@{
+    ViewData["Title"] = "Log out";
+}
+
+<header>
+    <h1>@ViewData["Title"]</h1>
+    @{
+        if (User.Identity?.IsAuthenticated ?? false)
+        {
+            <form class="form-inline" asp-area="Identity" asp-page="/Account/Logout" asp-route-returnUrl="@Url.Page("/", new { area = "" })" method="post">
+                <button type="submit" class="nav-link btn btn-link text-dark">Click here to Logout</button>
+            </form>
+        }
+        else
+        {
+            <p>You have successfully logged out of the application.</p>
+        }
+    }
+</header>
+ *@
+
+ @page
+@model LogoutModel
+@{
+    ViewData["Title"] = "Sign Out";
+}
+
+<div class="container py-5">
+    <div class="row justify-content-center align-items-center" style="min-height: 80vh;">
+        <div class="col-md-8 col-lg-5">
+            <div class="card shadow-lg border-0 rounded-4 text-center">
+                <div class="card-body p-5">
+
+                    <div class="mb-4">
+                        <i class="bi bi-box-arrow-right text-danger" style="font-size: 4rem;"></i>
+                    </div>
+
+                    <h2 class="fw-bold mb-3 text-danger">@ViewData["Title"]</h2>
+
+                    @if (User.Identity?.IsAuthenticated ?? false)
+                    {
+                        <p class="text-muted fs-5 mb-4">
+                            Are you sure you want to log out of your account?
+                        </p>
+
+                        <form asp-area="Identity"
+                              asp-page="/Account/Logout"
+                              asp-route-returnUrl="@Url.Page("/", new { area = "" })"
+                              method="post">
+                            <button type="submit" class="btn btn-danger w-100 py-2">
+                                <i class="bi bi-box-arrow-left me-2"></i>Log Out
+                            </button>
+                        </form>
+                    }
+                    else
+                    {
+                        <p class="text-success fs-5 mb-4">
+                            You have successfully logged out of the application.
+                        </p>
+
+                        <a asp-area="Identity" asp-page="/Account/Login" class="btn btn-outline-primary w-100 py-2">
+                            <i class="bi bi-box-arrow-in-right me-2"></i>Back to Login
+                        </a>
+                    }
+
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

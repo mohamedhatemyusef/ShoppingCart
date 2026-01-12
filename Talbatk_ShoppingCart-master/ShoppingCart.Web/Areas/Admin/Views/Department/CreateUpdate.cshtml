@@ -1,0 +1,126 @@
+﻿@model ShoppingCart.DataAccess.ViewModels.DepartmentVM
+
+@{
+    ViewData["Title"] = Model.Department.Id == 0 ? "Create Department" : "Update Department";
+}
+
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+            <div class="card shadow-lg border-0 rounded-4">
+                <div class="card-header bg-primary text-white text-center py-3 rounded-top-4">
+                    <h3 class="mb-0 fw-semibold">@ViewData["Title"]</h3>
+                </div>
+
+                <div class="card-body p-4">
+                    <form method="post" asp-action="CreateUpdate"
+                          enctype="multipart/form-data"
+                          id="departmentForm">
+
+                        <input type="hidden" asp-for="Department.Id" />
+
+                        @* <div asp-validation-summary="All" class="alert alert-danger" role="alert"></div> *@
+
+                        <!-- Department Name -->
+                        <div class="form-floating mb-4">
+                            <input asp-for="Department.Name" class="form-control" placeholder="Department Name" />
+                            <label asp-for="Department.Name"></label>
+                            <span asp-validation-for="Department.Name" class="text-danger small"></span>
+                        </div>
+
+                        <!-- Category -->
+                        <div class="form-floating mb-4">
+                            <select asp-for="Department.CategoryId" asp-items="Model.Categories" class="form-select">
+                                <option value="">-- Select Category --</option>
+                            </select>
+                            <label asp-for="Department.CategoryId">Category</label>
+                            <span asp-validation-for="Department.CategoryId" class="text-danger small"></span>
+                        </div>
+
+                        <!-- Image Upload -->
+                        <div class="mb-4">
+                            <label class="form-label fw-semibold">Upload Departmnet Image</label>
+                            <input type="file" name="file" id="imageInput" class="form-control" accept="image/*" />
+                            <div class="mt-3 text-center">
+                                @if (!string.IsNullOrEmpty(Model.Department?.ImageUrl))
+                                {
+                                    <img id="previewImg" src="@Model.Department.ImageUrl" alt="Departmnet Image"
+                                         class="img-thumbnail rounded-3 shadow-sm" style="max-height: 160px;" />
+                                }
+                                else
+                                {
+                                    <img id="previewImg" src="#" alt="Preview"
+                                         class="img-thumbnail rounded-3 shadow-sm" style="display:none; max-height: 160px;" />
+                                }
+                            </div>
+                        </div>
+
+                        <!-- Buttons -->
+                        <div class="d-flex justify-content-between align-items-center mt-4">
+                            <a asp-action="Index" class="btn btn-outline-secondary px-4">
+                                <i class="bi bi-arrow-left-circle"></i> Back
+                            </a>
+
+                            <button type="submit" class="btn btn-primary px-4 shadow-sm" id="submitBtn">
+                                <i class="bi @(Model.Department.Id == 0 ? "bi-plus-circle" : "bi-pencil-square")"></i>
+                                @(Model.Department.Id == 0 ? "Create Departmnet" : "Update Departmnet")
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+    <script>
+        // ✅ Image Preview
+        document.getElementById("imageInput").addEventListener("change", function (event) {
+            const reader = new FileReader();
+            reader.onload = function (e) {
+                const preview = document.getElementById("previewImg");
+                preview.src = e.target.result;
+                preview.style.display = "block";
+            };
+            reader.readAsDataURL(event.target.files[0]);
+        });
+
+        // ✅ SweetAlert Confirmation Before Submit
+        document.getElementById("departmentForm").addEventListener("submit", function (event) {
+            event.preventDefault();
+
+            if (!$(this).valid()) {
+                Swal.fire({
+                    icon: 'error',
+                    title: 'Invalid Form',
+                    text: 'Please fill all required fields correctly.',
+                });
+                return;
+            }
+
+            const form = event.target; // ✅ Safe reference
+
+            Swal.fire({
+                title: 'Confirm Save',
+                text: 'Do you want to save this department?',
+                icon: 'question',
+                showCancelButton: true,
+                confirmButtonColor: '#0d6efd',
+                cancelButtonColor: '#6c757d',
+                confirmButtonText: 'Yes, save it'
+            }).then((result) => {
+                if (result.isConfirmed) {
+                    form.submit(); // ✅ Works correctly now
+                }
+            });
+        });
+
+    </script>
+}
+
+
+

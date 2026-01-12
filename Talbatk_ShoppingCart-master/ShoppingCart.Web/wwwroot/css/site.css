@@ -1,0 +1,91 @@
+html {
+  font-size: 14px;
+}
+
+@media (min-width: 768px) {
+  html {
+    font-size: 16px;
+  }
+}
+
+.btn:focus, .btn:active:focus, .btn-link.nav-link:focus, .form-control:focus, .form-check-input:focus {
+  box-shadow: 0 0 0 0.1rem white, 0 0 0 0.25rem #258cfb;
+}
+
+html {
+  position: relative;
+  min-height: 100%;
+}
+
+body {
+  margin-bottom: 60px;
+}
+.footer-light {
+    background-color: #f8f9fa;
+    color: #6c757d;
+    border-top: 1px solid #e9ecef;
+}
+
+    .footer-light .footer-link {
+        color: #6c757d;
+        text-decoration: none;
+        transition: all 0.3s ease;
+    }
+
+        .footer-light .footer-link:hover {
+            color: #0d6efd;
+            padding-left: 5px;
+        }
+
+    .footer-light i {
+        transition: color 0.3s ease;
+    }
+
+        .footer-light i:hover {
+            color: #0d6efd;
+        }
+
+
+/*.dataTables_wrapper.dataTables_filter {
+    float: right !important;
+    text - align: right !important;
+}
+
+.dataTables_wrapper.dataTables_length {
+    float: left !important;
+}*/
+
+/* Align filter (search box) to the right */
+.dataTables_wrapper .dataTables_filter {
+    float: right !important;
+    text-align: right !important;
+}
+
+/* Align entries selector (Show X entries) to the left */
+.dataTables_wrapper .dataTables_length {
+    float: left !important;
+}
+
+/* Optional: make the search input look cleaner */
+.dataTables_wrapper .dataTables_filter input {
+    border-radius: 6px;
+    padding: 6px 10px;
+    border: 1px solid #ced4da;
+    margin-left: 0.5rem;
+}
+
+/* Optional: add slight spacing for balance */
+.dataTables_wrapper .dataTables_length select {
+    border-radius: 6px;
+    padding: 4px 8px;
+    margin-right: 0.5rem;
+}
+
+/* Keep things aligned nicely on small screens */
+@media (max-width: 768px) {
+    .dataTables_wrapper .dataTables_filter,
+    .dataTables_wrapper .dataTables_length {
+        float: none !important;
+        text-align: center !important;
+    }
+}

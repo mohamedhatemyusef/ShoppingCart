@@ -1,0 +1,282 @@
+﻿@model ShoppingCart.DataAccess.ViewModels.OrderVM
+@using ShoppingCart.Utility
+
+@{
+    ViewData["Title"] = "Order Details";
+    bool canEdit = User.IsInRole(WebSiteRoles.Role_Admin) || User.IsInRole(WebSiteRoles.Role_Employee);
+}
+
+<div class="container py-4">
+    <form method="post" asp-action="Details">
+        <input type="hidden" asp-for="OrderHeader.Id" />
+
+        <div class="row g-4">
+
+            <!-- LEFT SIDE -->
+            <div class="col-lg-6">
+                <div class="card shadow-sm border-0">
+                    <div class="card-header bg-primary text-white">
+                        <h5 class="mb-0">
+                            <i class="bi bi-person-lines-fill me-2"></i>Order & Shipping Details
+                        </h5>
+                    </div>
+
+                    <div class="card-body">
+                        <!-- Name -->
+                        <div class="mb-3">
+                            <label asp-for="OrderHeader.Name" class="form-label"></label>
+                            @if (canEdit)
+                            {
+                                <input asp-for="OrderHeader.Name" class="form-control" />
+                            }
+                            else
+                            {
+                                <input asp-for="OrderHeader.Name" class="form-control" readonly />
+                            }
+                            <span asp-validation-for="OrderHeader.Name" class="text-danger"></span>
+                        </div>
+
+                        <!-- Phone -->
+                        <div class="mb-3">
+                            <label asp-for="OrderHeader.Phone" class="form-label"></label>
+                            @if (canEdit)
+                            {
+                                <input asp-for="OrderHeader.Phone" class="form-control" />
+                            }
+                            else
+                            {
+                                <input asp-for="OrderHeader.Phone" class="form-control" readonly />
+                            }
+                        </div>
+
+                        <!-- Address -->
+                        <div class="mb-3">
+                            <label asp-for="OrderHeader.Address" class="form-label"></label>
+                            @if (canEdit)
+                            {
+                                <input asp-for="OrderHeader.Address" class="form-control" />
+                            }
+                            else
+                            {
+                                <input asp-for="OrderHeader.Address" class="form-control" readonly />
+                            }
+                        </div>
+
+                        <div class="row g-3">
+                            <div class="col-md-6">
+                                <label asp-for="OrderHeader.City" class="form-label"></label>
+                                @if (canEdit)
+                                {
+                                    <input asp-for="OrderHeader.City" class="form-control" />
+                                }
+                                else
+                                {
+                                    <input asp-for="OrderHeader.City" class="form-control" readonly />
+                                }
+                            </div>
+                            <div class="col-md-6">
+                                <label asp-for="OrderHeader.State" class="form-label"></label>
+                                @if (canEdit)
+                                {
+                                    <input asp-for="OrderHeader.State" class="form-control" />
+                                }
+                                else
+                                {
+                                    <input asp-for="OrderHeader.State" class="form-control" readonly />
+                                }
+                            </div>
+                        </div>
+
+                        <div class="mb-3 mt-3">
+                            <label asp-for="OrderHeader.PostalCode" class="form-label"></label>
+                            @if (canEdit)
+                            {
+                                <input asp-for="OrderHeader.PostalCode" class="form-control" />
+                            }
+                            else
+                            {
+                                <input asp-for="OrderHeader.PostalCode" class="form-control" readonly />
+                            }
+                        </div>
+
+                        <!-- Email -->
+                        <div class="mb-3">
+                            <label asp-for="OrderHeader.ApplicationUser.Email" class="form-label"></label>
+                            <input asp-for="OrderHeader.ApplicationUser.Email" readonly class="form-control" />
+                        </div>
+
+                        <!-- Dates -->
+                        <div class="row g-3">
+                            <div class="col-md-6">
+                                <label class="form-label">Order Date</label>
+                                <input readonly value="@Model.OrderHeader.DateOfOrder.ToShortDateString()" class="form-control" />
+                            </div>
+                            <div class="col-md-6">
+                                @if (Model.OrderHeader.DateOfShipping != DateTime.MinValue)
+                                {
+                                    <label class="form-label">Shipping Date</label>
+                                    <input readonly value="@Model.OrderHeader.DateOfShipping.ToShortDateString()" class="form-control" />
+                                }
+                                else
+                                {
+                                    <label class="form-label">Shipping Date</label>
+                                    <input readonly value="Not shipped yet" class="form-control text-muted" />
+                                }
+
+                                @* <label class="form-label">Shipping Date</label>
+                                <input readonly value="@Model.OrderHeader.DateOfShipping.ToShortDateString()" class="form-control" /> *@
+                            </div>
+                        </div>
+
+                        <!-- Tracking Info -->
+                        <div class="mt-3 mb-3">
+                            <label asp-for="OrderHeader.TrackingNumber" class="form-label"></label>
+                            @if (canEdit)
+                            {
+                                <input asp-for="OrderHeader.TrackingNumber" class="form-control" />
+                            }
+                            else
+                            {
+                                <input asp-for="OrderHeader.TrackingNumber" class="form-control" readonly />
+                            }
+                        </div>
+
+                        <!-- Payment Info -->
+                        @if (canEdit)
+                        {
+                            <div class="row g-3">
+                                <div class="col-md-6">
+                                    <label asp-for="OrderHeader.SessionId" class="form-label"></label>
+                                    <input asp-for="OrderHeader.SessionId" readonly class="form-control" />
+                                </div>
+                                <div class="col-md-6">
+                                    <label asp-for="OrderHeader.PaymentIntentId" class="form-label"></label>
+                                    <input asp-for="OrderHeader.PaymentIntentId" readonly class="form-control" />
+                                </div>
+                            </div>
+                        }
+
+                        @if (Model.OrderHeader.SessionId != null)
+                        {
+                            <div class="mt-3">
+                                <label class="form-label">Payment Date</label>
+                                <input readonly value="@Model.OrderHeader.DateOfPayment.ToShortDateString()" class="form-control" />
+                            </div>
+                        }
+
+                        <div class="mt-3">
+                            <label asp-for="OrderHeader.PaymentStatus" class="form-label"></label>
+                            <input asp-for="OrderHeader.PaymentStatus" readonly class="form-control" />
+                        </div>
+
+                        @if (canEdit)
+                        {
+                            <div class="text-end mt-4">
+                                <button type="submit" class="btn btn-primary px-4">Update Order</button>
+                            </div>
+                        }
+                    </div>
+                </div>
+            </div>
+
+            <!-- RIGHT SIDE -->
+            <div class="col-lg-6">
+                <div class="card shadow-sm border-0">
+                    <div class="card-header bg-secondary text-white">
+                        <h5 class="mb-0">
+                            <i class="bi bi-receipt me-2"></i>Order Summary - @Model.OrderHeader.OrderStatus
+                        </h5>
+                    </div>
+
+                    <div class="card-body">
+                        <ul class="list-group list-group-flush">
+                            @foreach (var item in Model.OrderDetail)
+                            {
+                                <li class="list-group-item d-flex justify-content-between align-items-center">
+                                    <div>
+                                        <strong>@item.Product.Name</strong><br />
+                                        <small>Qty: @item.count</small>
+                                    </div>
+                                    <div class="text-end">
+                                        <div>@item.Price.ToString("C", new System.Globalization.CultureInfo("en-EG"))</div>
+                                        <div class="fw-bold text-success">
+                                            @((item.count * item.Price).ToString("C", new System.Globalization.CultureInfo("en-EG")))
+                                        </div>
+                                    </div>
+                                </li>
+                            }
+
+                            <li class="list-group-item d-flex justify-content-between align-items-center">
+                                <strong>Total Amount:</strong>
+                                <span class="text-success fs-5 fw-bold">
+                                    @Model.OrderHeader.OrderTotal.ToString("C", new System.Globalization.CultureInfo("ar-EG"))
+                                </span>
+                            </li>
+                        </ul>
+
+                        <!-- ACTION BUTTONS -->
+                        <div class="mt-4 d-grid gap-2">
+                            @if (canEdit)
+                            {
+                                if (Model.OrderHeader.OrderStatus == OrderStatus.StatusAprroved)
+                                {
+                                    <button type="submit"
+                                            formaction="/Admin/Order/InProcess"
+                                            formmethod="post"
+                                            class="btn btn-info w-100">
+                                        Start Processing
+                                    </button>
+                                }
+                                else if (Model.OrderHeader.OrderStatus == OrderStatus.StatusInProcess)
+                                {
+                                    <button type="submit" onsubmit="return ValidateEmpty()"
+                                            formaction="/Admin/Order/ShipOrder"
+                                            formmethod="post"
+                                            class="btn btn-primary w-100">
+                                        Ship Order
+                                    </button>
+                                }
+
+                                @if (
+                                    Model.OrderHeader.OrderStatus == OrderStatus.StatusPending ||
+                                    Model.OrderHeader.OrderStatus == OrderStatus.StatusAprroved ||
+                                    Model.OrderHeader.OrderStatus == OrderStatus.StatusInProcess)
+                                {
+                                    <button type="submit"
+                                            formaction="/Admin/Order/CancelOrder"
+                                            formmethod="post"
+                                            class="btn btn-danger w-100">
+                                        Cancel Order
+                                    </button>
+                                }
+                            }
+                            else if (User.IsInRole(WebSiteRoles.Role_User) && Model.OrderHeader.OrderStatus == OrderStatus.StatusPending)
+                            {
+                                <button type="submit"
+                                        formaction="/Admin/Order/PayNow"
+                                        formmethod="post"
+                                        class="btn btn-success w-100">
+                                    Pay Now
+                                </button>
+                            }
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </form>
+</div>
+
+@section Scripts {
+    <script>
+        function ValidateEmpty() {
+            const tracking = document.getElementById("OrderHeader_TrackingNumber").value;
+            const carrier = document.getElementById("OrderHeader_Carrier")?.value;
+            if (!tracking || !carrier) {
+                alert("Please enter both Tracking Number and Carrier before shipping.");
+                return false;
+            }
+            return true;
+        }
+    </script>
+}

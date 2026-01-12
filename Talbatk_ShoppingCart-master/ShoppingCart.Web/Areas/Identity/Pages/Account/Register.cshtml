@@ -1,0 +1,150 @@
+﻿@page
+@model RegisterModel
+@{
+    ViewData["Title"] = "Register";
+}
+
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-6 col-md-8">
+            <div class="card shadow-lg rounded-4 border-0">
+                <div class="card-body p-5">
+                    <h2 class="text-center mb-4 text-primary fw-bold">@ViewData["Title"]</h2>
+                    <p class="text-center text-muted mb-4">Create your account to start shopping</p>
+
+                    <form id="registerForm" asp-route-returnUrl="@Model.ReturnUrl" method="post">
+                        <div asp-validation-summary="ModelOnly" class="alert alert-danger" role="alert"></div>
+
+                        <!-- Full Name -->
+                        <div class="form-floating mb-3">
+                            <input asp-for="Input.Name" class="form-control" placeholder="Full Name" />
+                            <label asp-for="Input.Name"></label>
+                            <span asp-validation-for="Input.Name" class="text-danger small"></span>
+                        </div>
+
+                        <!-- Email -->
+                        <div class="form-floating mb-3">
+                            <input asp-for="Input.Email" class="form-control" autocomplete="username" placeholder="name@example.com" />
+                            <label asp-for="Input.Email"></label>
+                            <span asp-validation-for="Input.Email" class="text-danger small"></span>
+                        </div>
+
+                        <!-- Password -->
+                        <div class="form-floating mb-3">
+                            <input asp-for="Input.Password" class="form-control" autocomplete="new-password" placeholder="Password" />
+                            <label asp-for="Input.Password"></label>
+                            <span asp-validation-for="Input.Password" class="text-danger small"></span>
+                        </div>
+
+                        <!-- Confirm Password -->
+                        <div class="form-floating mb-3">
+                            <input asp-for="Input.ConfirmPassword" class="form-control" autocomplete="new-password" placeholder="Confirm Password" />
+                            <label asp-for="Input.ConfirmPassword"></label>
+                            <span asp-validation-for="Input.ConfirmPassword" class="text-danger small"></span>
+                        </div>
+
+                        <!-- Address -->
+                        <div class="form-floating mb-3">
+                            <input asp-for="Input.Address" class="form-control" placeholder="Address" />
+                            <label asp-for="Input.Address"></label>
+                            <span asp-validation-for="Input.Address" class="text-danger small"></span>
+                        </div>
+
+                        <!-- Phone -->
+                        <div class="form-floating mb-3">
+                            <input asp-for="Input.Phone" class="form-control" autocomplete="tel" placeholder="Phone Number" />
+                            <label asp-for="Input.Phone">Phone Number</label>
+                            <span asp-validation-for="Input.Phone" class="text-danger small"></span>
+                        </div>
+
+                        <!-- City -->
+                        <div class="form-floating mb-3">
+                            <input asp-for="Input.City" class="form-control" placeholder="City" />
+                            <label asp-for="Input.City"></label>
+                            <span asp-validation-for="Input.City" class="text-danger small"></span>
+                        </div>
+
+                        <!-- State -->
+                        <div class="form-floating mb-3">
+                            <input asp-for="Input.State" class="form-control" placeholder="State" />
+                            <label asp-for="Input.State"></label>
+                            <span asp-validation-for="Input.State" class="text-danger small"></span>
+                        </div>
+
+                        <!-- Pin Code -->
+                        <div class="form-floating mb-4">
+                            <input asp-for="Input.PinCode" class="form-control" placeholder="Pin Code" />
+                            <label asp-for="Input.PinCode"></label>
+                            <span asp-validation-for="Input.PinCode" class="text-danger small"></span>
+                        </div>
+
+                        <!-- Register Button -->
+                        <button id="registerSubmit" type="submit" class="w-100 btn btn-lg btn-primary shadow-sm">
+                            <i class="bi bi-person-plus"></i> Register
+                        </button>
+                    </form>
+
+                    <hr class="my-4" />
+
+                    <!-- External Logins -->
+                    <div class="text-center">
+                        <p class="mb-3 text-muted">Or register with</p>
+
+                        @if ((Model.ExternalLogins?.Count ?? 0) > 0)
+                        {
+                            <form asp-page="./ExternalLogin" asp-route-returnUrl="@Model.ReturnUrl" method="post">
+                                <div class="d-flex justify-content-center flex-wrap gap-2">
+
+                                    @foreach (var provider in Model.ExternalLogins!)
+                                    {
+                                        if (provider.DisplayName == "Google")
+                                        {
+                                            <button type="submit" name="provider" value="@provider.Name" class="btn btn-outline-danger px-4 d-flex align-items-center gap-2">
+                                                <i class="bi bi-google"></i> Google
+                                            </button>
+                                        }
+                                        else if (provider.DisplayName == "Facebook")
+                                        {
+                                            <button type="submit" name="provider" value="@provider.Name" class="btn btn-outline-primary px-4 d-flex align-items-center gap-2">
+                                                <i class="bi bi-facebook"></i> Facebook
+                                            </button>
+                                        }
+                                        else if (provider.DisplayName == "GitHub")
+                                        {
+                                            <button type="submit" name="provider" value="@provider.Name" class="btn btn-outline-dark px-4 d-flex align-items-center gap-2">
+                                                <i class="bi bi-github"></i> GitHub
+                                            </button>
+                                        }
+                                        else
+                                        {
+                                            <button type="submit" name="provider" value="@provider.Name" class="btn btn-outline-secondary px-4 d-flex align-items-center gap-2">
+                                                <i class="bi bi-person-circle"></i> @provider.DisplayName
+                                            </button>
+                                        }
+                                    }
+
+                                </div>
+                            </form>
+                        }
+                        else
+                        {
+                            <p class="small text-muted">No external login providers configured.</p>
+                        }
+                    </div>
+
+                    <!-- Login Link -->
+                    <div class="text-center mt-3">
+                        <a asp-page="./Login" asp-route-returnUrl="@Model.ReturnUrl" class="text-decoration-none">
+                            Already have an account? <strong>Login</strong>
+                        </a>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

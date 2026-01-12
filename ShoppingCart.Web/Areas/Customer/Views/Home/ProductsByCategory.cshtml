@@ -1,0 +1,117 @@
+﻿@using ShoppingCart.Models
+@model IEnumerable<Product>
+<div class="container mt-4">
+    <h2 class="category-badge">
+        <i class="bi bi-tags-fill"></i> Products in @ViewBag.CategoryName
+    </h2>
+
+    <div class="row">
+        @if (!Model.Any())
+        {
+            <div class="alert alert-info">No products found in this category.</div>
+        }
+        else
+        {
+            @foreach (var product in Model)
+            {
+                <div class="col-md-3 mb-4">
+                    <a href="@Url.Action("Details", "Home", new { productId = product.Id })"
+                       class="text-decoration-none text-dark">
+                        <div class="card shadow-sm h-100 animate__animated animate__zoomIn">
+                            <img src="@product.ImageUrl" class="card-img-top" style="height:220px; object-fit:cover;" />
+                            <div class="card-body d-flex flex-column">
+                                <h5 class="card-title fw-bold">@product.Name</h5>
+                                <p class="card-text text-muted">@product.Category.Name</p>
+                                <p class="fw-bold text-primary mb-3">EGP @product.Price</p>
+                                <span class="btn btn-primary btn-sm mt-auto">View Details</span>
+                            </div>
+                        </div>
+                    </a>
+                </div>
+            }
+        }
+    </div>
+</div>
+
+
+ @* @using ShoppingCart.Models
+@model IEnumerable<Product>
+
+<div class="container my-5">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2 class="fw-bold text-dark mb-0">
+            <i class="bi bi-tags-fill text-primary me-2"></i>
+            Products in <span class="text-primary">@ViewBag.CategoryName</span>
+        </h2>
+        <a href="@Url.Action("Index", "Home")" class="btn btn-outline-secondary btn-sm">
+            <i class="bi bi-arrow-left-circle"></i> Back to Categories
+        </a>
+    </div>
+
+    @if (!Model.Any())
+    {
+        <div class="alert alert-info text-center py-4 rounded-3 shadow-sm">
+            <i class="bi bi-info-circle me-2"></i>
+            No products found in this category.
+        </div>
+    }
+    else
+    {
+        <div class="row g-4">
+            @foreach (var product in Model)
+            {
+                <div class="col-sm-6 col-md-4 col-lg-3">
+                    <div class="card product-card border-0 shadow-sm h-100 position-relative overflow-hidden">
+                        <a href="@Url.Action("Details", "Home", new { productId = product.Id })" class="text-decoration-none text-dark">
+                            <img src="@product.ImageUrl"
+                                 class="card-img-top rounded-top"
+                                 alt="@product.Name"
+                                 style="height: 230px; object-fit: cover;" />
+                            <div class="card-body d-flex flex-column">
+                                <h5 class="card-title fw-semibold text-truncate">@product.Name</h5>
+                                <p class="card-text text-muted small mb-1">@product.Category.Name</p>
+                                <h6 class="text-primary fw-bold mb-3">EGP @product.Price</h6>
+                                <a href="@Url.Action("Details", "Home", new { productId = product.Id })"
+                                   class="btn btn-outline-primary btn-sm mt-auto">
+                                    <i class="bi bi-eye"></i> View Details
+                                </a>
+                            </div>
+                        </a>
+                    </div>
+                </div>
+            }
+        </div>
+    }
+</div>
+
+@section Styles {
+    <style>
+        .product-card {
+            transition: all 0.3s ease;
+            border-radius: 12px;
+        }
+
+            .product-card:hover {
+                transform: translateY(-5px);
+                box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+            }
+
+        .card-img-top {
+            transition: transform 0.4s ease;
+        }
+
+        .product-card:hover .card-img-top {
+            transform: scale(1.05);
+        }
+
+        .category-badge {
+            background: linear-gradient(90deg, #0d6efd 0%, #6610f2 100%);
+            color: #fff;
+            padding: 8px 16px;
+            border-radius: 30px;
+            display: inline-block;
+            font-weight: 500;
+        }
+    </style>
+}
+ *@

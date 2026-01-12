@@ -1,0 +1,164 @@
+﻿@using ShoppingCart.DataAccess.ViewModels
+@model HomeVM
+
+<div class="container-fluid p-0">
+
+    <!-- Hero Section -->
+    <div id="heroCarousel" class="carousel slide" data-bs-ride="carousel">
+        <div class="carousel-inner">
+            <div class="carousel-item active">
+                <img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=1600"
+                     class="d-block w-100" style="height: 500px; object-fit: cover;" />
+                <div class="carousel-caption d-none d-md-block animate__animated animate__fadeInDown">
+                    <h1 class="fw-bold text-shadow">Welcome to Talbatk</h1>
+                    <p class="lead">Your one-stop shop for the best products.</p>
+                    <a href="@Url.Action("GetAllProducts","Home")" class="btn btn-lg btn-primary">Shop Now</a>
+                </div>
+            </div>
+            <div class="carousel-item">
+                <img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=1600"
+                     class="d-block w-100" style="height: 500px; object-fit: cover;" />
+                <div class="carousel-caption d-none d-md-block animate__animated animate__fadeInUp">
+                    <h1 class="fw-bold text-shadow">Best Deals Everyday</h1>
+                    <p class="lead">Discounts on top brands, just for you.</p>
+                </div>
+            </div>
+            <div class="carousel-item">
+                <img src="https://images.unsplash.com/photo-1512436991641-6745cdb1723f?w=1600"
+                     class="d-block w-100" style="height: 500px; object-fit: cover;" />
+                <div class="carousel-caption d-none d-md-block animate__animated animate__zoomIn">
+                    <h1 class="fw-bold text-shadow">Shop Smarter</h1>
+                    <p class="lead">Easy, fast, and secure shopping experience.</p>
+                </div>
+            </div>
+        </div>
+        <button class="carousel-control-prev" type="button" data-bs-target="#heroCarousel" data-bs-slide="prev">
+            <span class="carousel-control-prev-icon"></span>
+        </button>
+        <button class="carousel-control-next" type="button" data-bs-target="#heroCarousel" data-bs-slide="next">
+            <span class="carousel-control-next-icon"></span>
+        </button>
+    </div>
+
+
+    <!-- Categories Section -->
+    <div class="container my-5 py-4">
+        <div class="text-center mb-5">
+            <h2 class="fw-bold display-6 mb-2">Explore Our Categories</h2>
+            <p class="text-muted">Find your favorite products from a wide range of categories</p>
+            <div class="mx-auto" style="width: 80px; height: 3px; background-color: #0d6efd; border-radius: 2px;"></div>
+        </div>
+
+        <div class="row g-4">
+            @foreach (var cat in Model.Categories)
+            {
+                <div class="col-12 col-sm-6 col-md-4 col-lg-3">
+                    <a href="@Url.Action("ProductsByCategory","Home", new { categoryId = cat.Id })"
+                       class="category-tile d-block position-relative overflow-hidden rounded-4 shadow-sm animate__animated animate__fadeInUp text-decoration-none">
+                        <img src="@cat.ImageUrl" alt="@cat.Name"
+                             class="w-100 category-img" style="height: 260px; object-fit: cover;">
+                        <div class="category-gradient position-absolute top-0 start-0 w-100 h-100"></div>
+                        <div class="category-content position-absolute bottom-0 start-0 w-100 p-3 text-white">
+                            <h5 class="fw-bold mb-1">@cat.Name</h5>
+                            <span class="small opacity-75">Shop now →</span>
+                        </div>
+                    </a>
+                </div>
+            }
+        </div>
+    </div>
+
+
+    <!-- Featured Products Section -->
+    <div class="container mt-5">
+        <div class="text-center mb-5">
+            <h2 class="fw-bold display-6">Featured Products</h2>
+            <p class="text-muted">Top picks just for you</p>
+            <div class="mx-auto" style="width: 80px; height: 3px; background-color: #0d6efd; border-radius: 2px;"></div>
+        </div>
+
+        <div class="row g-4">
+            @foreach (var product in Model.Products)
+            {
+                <div class="col-sm-6 col-md-4 col-lg-3">
+                    <a asp-area="Customer"
+                       asp-controller="Home"
+                       asp-action="Details"
+                       asp-route-productId="@product.Id"
+                       class="text-decoration-none text-dark">
+                        <div class="card shadow-sm h-100 animate__animated animate__zoomIn border-0 rounded-4 overflow-hidden">
+                            <img src="@product.ImageUrl" class="card-img-top" style="height:220px; object-fit:cover;" />
+                            <div class="card-body d-flex flex-column">
+                                <h5 class="card-title fw-bold">@product.Name</h5>
+                                <p class="card-text text-muted">@product.Category.Name</p>
+                                <p class="fw-bold text-primary mb-3">EGP @product.Price</p>
+                                <span class="btn btn-primary btn-sm mt-auto">View Details</span>
+                            </div>
+                        </div>
+                    </a>
+                </div>
+            }
+        </div>
+        <!-- 🔹 See More Button -->
+        <div class="text-center mt-5">
+            <a asp-area="Customer"
+               asp-controller="Home"
+               asp-action="GetAllProducts"
+               class="btn btn-outline-primary btn-lg px-5 py-2 rounded-pill shadow-sm fw-semibold hover-shadow">
+                See More <i class="bi bi-arrow-right-circle ms-2"></i>
+            </a>
+        </div>
+    </div>
+</div>
+
+
+<!-- Custom CSS -->
+<style>
+    /* Text shadow for hero headings */
+    .text-shadow {
+        text-shadow: 2px 2px 10px rgba(0, 0, 0, 0.7);
+    }
+    .hover-shadow {
+    transition: all 0.3s ease;
+}
+.hover-shadow:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 20px rgba(13, 110, 253, 0.25);
+}
+
+    /* Category Section Styling */
+    .category-tile {
+        transition: transform 0.35s ease, box-shadow 0.35s ease;
+    }
+
+        .category-tile:hover {
+            transform: translateY(-5px) scale(1.02);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+        }
+
+    .category-gradient {
+        background: linear-gradient(to top, rgba(0, 0, 0, 0.7), rgba(0,0,0,0.05));
+        transition: opacity 0.3s ease;
+    }
+
+    .category-tile:hover .category-gradient {
+        opacity: 0.85;
+    }
+
+    .category-content {
+        transition: transform 0.3s ease, opacity 0.3s ease;
+    }
+
+    .category-tile:hover .category-content {
+        transform: translateY(-5px);
+        opacity: 1;
+    }
+
+    .category-img {
+        transition: transform 0.5s ease;
+    }
+
+    .category-tile:hover .category-img {
+        transform: scale(1.08);
+    }
+</style>
